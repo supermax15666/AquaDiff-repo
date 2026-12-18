@@ -132,11 +132,16 @@ class TestCoreRouting(unittest.TestCase):
         self.assertFalse(ood["in_domain"])
 
     def test_runtime_model_sha256_verification(self) -> None:
-        # Authentic frozen regressor passes live SHA-256 verification
-        model_path = self.tools.registry_dir / "NaCl-H2O.joblib"
-        digest = self.tools._verify_model_sha256("NaCl-H2O", model_path)
-        self.assertEqual(len(digest), 64)
+        # All 4 frozen regressors pass live SHA-256 verification and unpickle cleanly
+        for sys_name in ("NaCl-H2O", "KCl-H2O", "LiCl-H2O", "CaCl2-H2O"):
+            model_path = self.tools.registry_dir / f"{sys_name}.joblib"
+            digest = self.tools._verify_model_sha256(sys_name, model_path)
+            self.assertEqual(len(digest), 64)
+            res = evaluate_structured(self.tools, sys_name, 300.0, 1.2345)
+            self.assertEqual(res["route_result"]["route"], "ml")
+            self.assertGreater(float(res["final"]["diffusion_1e9_m2_s"]), 0.0)
         # Tampered expected digest is rejected before joblib.load
+        model_path = self.tools.registry_dir / "NaCl-H2O.joblib"
         orig_sha = self.tools.registry_systems["NaCl-H2O"]["artifact"]["sha256"]
         try:
             self.tools.registry_systems["NaCl-H2O"]["artifact"]["sha256"] = "0" * 64
