@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aquadiff-bench"
+version = "1.1.0"
+description = "Auditable property-query workflow coupling Small Language Models with deterministic routers for aqueous electrolyte mutual diffusion coefficients"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+  {name = "Xiaoang Miao"},
+  {name = "Linjie Yang"},
+  {name = "Guishuai Li"},
+  {name = "Jiakun Zhai"},
+  {name = "Xiang Miao"},
+  {name = "Jinchen Wang"},
+  {name = "Qun Wang"},
+  {name = "Jun Gao"},
+  {name = "Dongmei Xu"},
+  {name = "Jianlu Liu"},
+  {name = "Jian Wang"},
+  {name = "Qiang Guo"}
+]
+keywords = [
+  "aqueous electrolytes",
+  "mutual diffusion coefficient",
+  "small language models",
+  "deterministic router",
+  "benchmark dataset",
+  "cheminformatics"
+]
+dependencies = [
+  "duckdb>=1.0",
+  "joblib>=1.4",
+  "numpy>=1.26",
+  "scikit-learn>=1.5"
+]
+
+[project.scripts]
+aquadiff = "aquadiff.cli:main"
+aquadiff-web = "aquadiff.cli:web_main"
+aquadiff-desktop = "aquadiff.desktop:main"
+
+[tool.setuptools.packages.find]
+include = ["aquadiff*"]
+
+[tool.setuptools.package-data]
+"aquadiff.web" = ["static/*"]

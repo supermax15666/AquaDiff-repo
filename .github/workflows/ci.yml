@@ -1,0 +1,45 @@
+name: AquaDiff-Bench CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  verify:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install package and runtime dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install --no-deps -e .
+
+      - name: Run zero-GPU unit and Web API tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run CLI info and zero-LLM quickstart
+        run: |
+          aquadiff info
+          python examples/quickstart_zero_llm.py
+
+      - name: Verify external 64-question benchmark and 57-condition FO case study
+        run: |
+          python benchmark/verify_external_and_audit.py
+          python examples/fo_case_study/verify_fo_metrics.py
+          python examples/fo_case_study/verify_fo_equations.py

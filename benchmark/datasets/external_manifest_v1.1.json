@@ -1,0 +1,64 @@
+{
+  "dataset_version": "v1.1",
+  "date": "2026-12-15",
+  "artifact_type": "external_benchmark_input_revision",
+  "parent_version": "v1.0",
+  "parent_files": {
+    "questions": {
+      "file": "external_questions.jsonl",
+      "sha256": "624db157768072d2d453e6fb46e87a0983a974254def39b8a782daab677fe637"
+    },
+    "audit": {
+      "file": "external_audit_log.csv",
+      "sha256": "234464179a3ea05a5a953984e31cba7875d46198660b7aa1fa3b96a84c654d91"
+    },
+    "manifest": {
+      "file": "external_manifest.json",
+      "sha256": "bbdfede2f376ad647400581a2ac616a99aca73b1bebeb5b0dd42fb1ff2005b08"
+    },
+    "analysis": {
+      "file": "analysis_sets_external.json",
+      "sha256": "5a8e49b0c5a97012a596cff6412b7a3ddbe53e396f807d7b609aacd5cfa2e541"
+    },
+    "seal": {
+      "file": "SEAL.md",
+      "sha256": "31ef7502344e82b0fc1de57683de235fe989fc6fa0824ec1df908613abc78231"
+    }
+  },
+  "question_count": 64,
+  "concentration_basis_counts": {
+    "source_reported_molarity": 43,
+    "source_table_molarity": 1,
+    "c20": 20
+  },
+  "files": [
+    {
+      "file": "external_questions_v1.1.jsonl",
+      "sha256": "b0c7df2e168ad3cfc235c6d7a78fdabec85ed57960f31efa838ac7fa791d449e"
+    },
+    {
+      "file": "external_audit_log_v1.1.csv",
+      "sha256": "a6423c8725c027bfa41c1d6e9bee0a2c3462b6d2145fd77054ba5bd82eed5933"
+    },
+    {
+      "file": "analysis_sets_external_v1.1.json",
+      "sha256": "5c972e5137b4fcc3a06429a9c63792a18ef734fc7a0c974b51f92a1a9ad91e2b"
+    }
+  ],
+  "historical_results_version": "v1.0",
+  "formal_confirmatory_use_allowed": false,
+  "gold_present_in_question_set": false,
+  "gold_sent_to_model": false,
+  "changed_prompt_count": 1,
+  "changed_conditions": [
+    {
+      "v1_0_audit_index": 58,
+      "question_order": 12,
+      "previous_id": "external::nacl-h2o::a7177468b75808ac78af",
+      "question_id": "external::nacl-h2o::f10bbb59b63853b99639",
+      "source": "Rard and Miller (1982), Table 1, p. 889, DOI 10.1039/F19827800887",
+      "source_molality_mol_kg": 5.2466,
+      "source_molarity_mol_L": 4.7113
+    }
+  ]
+}

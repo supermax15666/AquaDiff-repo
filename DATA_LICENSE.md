@@ -1,15 +1,13 @@
-# Data and documentation license
+# Data License
 
-The data files, documentation and archived records in this repository are released
+The compiled database schema, curated metadata, lineage annotations, benchmark
+question suites, and evaluation tables created for AquaDiff-Bench are licensed
 under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license:
+
 https://creativecommons.org/licenses/by/4.0/
 
-You are free to share and adapt the material for any purpose, provided appropriate
-credit is given, a link to the license is included and changes are indicated.
-
-Exception: third-party experimental values compiled in `data/source_workbooks/`
-were transcribed from the publications listed in the Supporting Information and
-remain subject to the conditions of those original publications; they are included
-here as a curated research compilation with full bibliographic references.
-
-Code is licensed separately under the MIT license (`LICENSE`).
+Underlying published experimental diffusion measurements, CRC Handbook solubility
+anchors, and published forward-osmosis case-study measurements remain the property
+of their original authors and publishers (attributed in the `original_reference`
+and `lineage_id` fields of `assets/db/experimental_records.duckdb` and in the
+corresponding README files) and remain subject to their original publication terms.

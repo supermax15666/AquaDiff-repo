@@ -1,0 +1,68 @@
+{
+  "title": "AquaDiff-Bench: Coupling Small Language Models with Deterministic Routers for Auditable Property Queries in Aqueous Electrolytes",
+  "description": "Curated DuckDB archive (785 experimental records across 45 literature lineages), lineage-isolated benchmark (642 main, 64 external v1.0/v1.1, 54 challenge), SHA-256-verified ML registry, Repaired-R2 deterministic routing engine, CLI, and zero-LLM local Web Workbench / Windows desktop app for mutual diffusion coefficients in NaCl-H2O, KCl-H2O, LiCl-H2O, and CaCl2-H2O.",
+  "upload_type": "software",
+  "version": "1.1.0",
+  "publication_date": "2026-12-18",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Miao, Xiaoang",
+      "affiliation": "School of Chemical and Biological Engineering, Shandong University of Science and Technology; Key Laboratory of Seawater Desalination and Membrane Materials, MNR"
+    },
+    {
+      "name": "Yang, Linjie",
+      "affiliation": "School of Chemical and Biological Engineering, Shandong University of Science and Technology; Key Laboratory of Seawater Desalination and Membrane Materials, MNR"
+    },
+    {
+      "name": "Li, Guishuai",
+      "affiliation": "School of Chemical and Biological Engineering, Shandong University of Science and Technology; Key Laboratory of Seawater Desalination and Membrane Materials, MNR"
+    },
+    {
+      "name": "Zhai, Jiakun",
+      "affiliation": "School of Chemical and Biological Engineering, Shandong University of Science and Technology; Key Laboratory of Seawater Desalination and Membrane Materials, MNR"
+    },
+    {
+      "name": "Miao, Xiang",
+      "affiliation": "School of Chemical and Biological Engineering, Shandong University of Science and Technology; Key Laboratory of Seawater Desalination and Membrane Materials, MNR"
+    },
+    {
+      "name": "Wang, Jinchen",
+      "affiliation": "School of Chemical and Biological Engineering, Shandong University of Science and Technology; Key Laboratory of Seawater Desalination and Membrane Materials, MNR"
+    },
+    {
+      "name": "Wang, Qun",
+      "affiliation": "School of Chemical and Biological Engineering, Shandong University of Science and Technology; Key Laboratory of Seawater Desalination and Membrane Materials, MNR"
+    },
+    {
+      "name": "Gao, Jun",
+      "affiliation": "School of Chemical and Biological Engineering, Shandong University of Science and Technology"
+    },
+    {
+      "name": "Xu, Dongmei",
+      "affiliation": "School of Chemical and Biological Engineering, Shandong University of Science and Technology"
+    },
+    {
+      "name": "Liu, Jianlu",
+      "affiliation": "Shandong Haihua Group Co., Ltd"
+    },
+    {
+      "name": "Wang, Jian",
+      "affiliation": "Key Laboratory of Seawater Desalination and Membrane Materials, MNR; The Institute of Seawater Desalination and Multipurpose Utilization, MNR"
+    },
+    {
+      "name": "Guo, Qiang",
+      "affiliation": "National Institute of Low Carbon and Clean Energy, State Key Laboratory of Water Resource Protection and Utilization in Coal Mining"
+    }
+  ],
+  "keywords": [
+    "aqueous electrolytes",
+    "mutual diffusion coefficient",
+    "small language models",
+    "deterministic routing",
+    "benchmark dataset",
+    "cheminformatics",
+    "forward osmosis"
+  ],
+  "access_right": "open"
+}

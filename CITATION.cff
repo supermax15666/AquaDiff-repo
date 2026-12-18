@@ -1,16 +1,38 @@
-# If you use this repository, please cite the accompanying manuscript.
-# TODO (before making the repository public): fill in the author list, the paper
-# DOI and the final repository URL; a Zenodo DOI will be added to the version of
-# record.
 cff-version: 1.2.0
-message: "If you use this repository, please cite the accompanying manuscript."
-title: "AquaDiff: A Domain-Aware Tool-Augmented Query System for Mutual Diffusion Coefficients in Aqueous Electrolytes"
-type: software
-version: 1.0.0
-date-released: "2026-10-23"
+message: "If you use AquaDiff-Bench or its curated dataset/workflow, please cite it as below."
+title: "AquaDiff-Bench: Coupling Small Language Models with Deterministic Routers for Auditable Property Queries in Aqueous Electrolytes"
+version: "1.1.0"
+date-released: "2026-12-18"
 license: MIT
-repository-code: "https://github.com/TODO/AquaDiff"
-abstract: "Code, frozen assets, question sets, training artefacts and archived evaluation records for the AquaDiff-Bench five-arm benchmark."
+repository-code: "https://github.com/supermax15666/AquaDiff-repo"
 authors:
-  - family-names: "TODO"
-    given-names: "TODO"
+  - family-names: Miao
+    given-names: Xiaoang
+  - family-names: Yang
+    given-names: Linjie
+  - family-names: Li
+    given-names: Guishuai
+  - family-names: Zhai
+    given-names: Jiakun
+  - family-names: Miao
+    given-names: Xiang
+  - family-names: Wang
+    given-names: Jinchen
+  - family-names: Wang
+    given-names: Qun
+  - family-names: Gao
+    given-names: Jun
+  - family-names: Xu
+    given-names: Dongmei
+  - family-names: Liu
+    given-names: Jianlu
+  - family-names: Wang
+    given-names: Jian
+  - family-names: Guo
+    given-names: Qiang
+keywords:
+  - aqueous electrolytes
+  - mutual diffusion coefficient
+  - small language models
+  - deterministic routing
+  - benchmark dataset

@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AquaDiff-Bench · v1.1</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="shell" id="appShell">
+    <!-- ==================== CHATGPT-STYLE MORPHING VERTICAL RAIL / SIDEBAR ==================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Navigation and conversations">
+      <div class="sb-top">
+        <!-- Brand Header: Logo (expands when collapsed) + Collapse Icon (when expanded) -->
+        <div class="sb-header">
+          <button class="brand-btn" id="brandToggleBtn" title="Toggle sidebar">
+            <span class="brand-emblem" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="23" height="23">
+                <path d="M32 10 C32 10, 49.5 28.5, 49.5 39.5 C49.5 49.2, 41.7 56, 32 56 C22.3 56, 14.5 49.2, 14.5 39.5 C14.5 28.5, 32 10, 32 10 Z"
+                      fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M20 36 C27 36, 28.5 41, 32 42.5 C35.5 44, 37 48, 44 48"
+                      fill="none" stroke="#27675F" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="32" cy="42.5" r="3.6" fill="#B85C38"/>
+              </svg>
+            </span>
+            <span class="brand-name sb-text">AquaDiff-Bench</span>
+          </button>
+
+          <button class="icon-btn sb-collapse-btn" id="toggleSidebarBtn" title="Collapse sidebar">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="3" width="15" height="14" rx="2.5"/>
+              <line x1="7.5" y1="3" x2="7.5" y2="17"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Primary Vertical Mode Navigation -->
+        <nav class="side-nav" aria-label="Workspace modes">
+          <button class="nav-item active" data-tab="slm" title="Chat (Repaired R2)">
+            <span class="nav-ico" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 3.5H5.5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V9"/>
+                <path d="M14.8 3.2a1.4 1.4 0 0 1 2 2L10.3 11.7 7.8 12.2l.5-2.5 6.5-6.5Z"/>
+              </svg>
+            </span>
+            <span class="nav-label sb-text" data-i18n="tabSlm">Chat</span>
+          </button>
+
+          <button class="nav-item" data-tab="deterministic" title="Deterministic Query (CPU)">
+            <span class="nav-ico" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round">
+                <line x1="3.5" y1="6" x2="16.5" y2="6"/>
+                <circle cx="8" cy="6" r="1.8" fill="var(--sidebar-bg)"/>
+                <line x1="3.5" y1="10.5" x2="16.5" y2="10.5"/>
+                <circle cx="13" cy="10.5" r="1.8" fill="var(--sidebar-bg)"/>
+                <line x1="3.5" y1="15" x2="16.5" y2="15"/>
+                <circle cx="6.5" cy="15" r="1.8" fill="var(--sidebar-bg)"/>
+              </svg>
+            </span>
+            <span class="nav-label sb-text" data-i18n="tabDet">Deterministic</span>
+          </button>
+
+          <button class="nav-item" data-tab="batch" title="Batch Engineering / FO-57">
+            <span class="nav-ico" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3.5" y="5.5" width="9.5" height="11.5" rx="2"/>
+                <path d="M7.5 5.5V4.2A1.7 1.7 0 0 1 9.2 2.5h5.6a1.7 1.7 0 0 1 1.7 1.7v8.6a1.7 1.7 0 0 1-1.7 1.7H13"/>
+              </svg>
+            </span>
+            <span class="nav-label sb-text" data-i18n="tabBatch">Batch / FO-57</span>
+          </button>
+
+          <button class="nav-item rail-new-btn" id="railNewChatBtn" title="New conversation">
+            <span class="nav-ico" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+                <line x1="10" y1="4.5" x2="10" y2="15.5"/>
+                <line x1="4.5" y1="10" x2="15.5" y2="10"/>
+              </svg>
+            </span>
+            <span class="nav-label sb-text" data-i18n="btnNew">New</span>
+          </button>
+        </nav>
+
+        <!-- Conversation History (gracefully hidden when collapsed to icon rail) -->
+        <div class="sb-history" id="sbHistory">
+          <div class="sb-hist-head">
+            <span data-i18n="histTitle">Conversations</span>
+            <button class="new-chat-btn" id="newChatBtn" title="New conversation">+ <span data-i18n="btnNew">New</span></button>
+          </div>
+          <div class="hist-list" id="histList"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Utility Rail: Dynamic Version + Settings Gear -->
+      <div class="sb-bottom">
+        <div class="sb-version" id="sbVersion" title="AquaDiff-Bench version">v1.1</div>
+        <button class="nav-item util-item" id="openSettingsBtn" title="Settings">
+          <span class="nav-ico" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="10" cy="10" r="2.7"/>
+              <path d="M16.2 12.1a1.3 1.3 0 0 0 .26 1.43l.05.05a1.55 1.55 0 1 1-2.2 2.2l-.05-.05a1.3 1.3 0 0 0-1.43-.26 1.3 1.3 0 0 0-.78 1.18v.15a1.55 1.55 0 1 1-3.1 0v-.08a1.3 1.3 0 0 0-.85-1.18 1.3 1.3 0 0 0-1.43.26l-.05.05a1.55 1.55 0 1 1-2.2-2.2l.05-.05a1.3 1.3 0 0 0 .26-1.43 1.3 1.3 0 0 0-1.18-.78H3.2a1.55 1.55 0 1 1 0-3.1h.08a1.3 1.3 0 0 0 1.18-.85 1.3 1.3 0 0 0-.26-1.43l-.05-.05a1.55 1.55 0 1 1 2.2-2.2l.05.05a1.3 1.3 0 0 0 1.43.26h.06a1.3 1.3 0 0 0 .78-1.18V3.2a1.55 1.55 0 1 1 3.1 0v.08a1.3 1.3 0 0 0 .78 1.18 1.3 1.3 0 0 0 1.43-.26l.05-.05a1.55 1.55 0 1 1 2.2 2.2l-.05.05a1.3 1.3 0 0 0-.26 1.43v.06a1.3 1.3 0 0 0 1.18.78h.15a1.55 1.55 0 1 1 0 3.1h-.08a1.3 1.3 0 0 0-1.18.78Z"/>
+            </svg>
+          </span>
+          <span class="nav-label sb-text" data-i18n="settingsShort">Settings</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN WHITE WORKSPACE ==================== -->
+    <div class="main-wrap">
+      <!-- Minimalist Top Strip: Clean left, 3 crisp hairline icons on right -->
+      <header class="top-strip">
+        <div class="strip-left"></div>
+        <div class="strip-right">
+          <button class="icon-btn" id="quickMenuBtn" title="Menu">
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="currentColor">
+              <circle cx="10" cy="4.5" r="1.35"/>
+              <circle cx="10" cy="10" r="1.35"/>
+              <circle cx="10" cy="15.5" r="1.35"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="toggleDetailsBtn" title="Toggle routing details &amp; provenance">
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="14" height="14" rx="2.5"/>
+              <line x1="6.5" y1="7.2" x2="13.5" y2="7.2"/>
+              <line x1="6.5" y1="10.2" x2="13.5" y2="10.2"/>
+              <line x1="6.5" y1="13.2" x2="10.5" y2="13.2"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="toggleChartBtn" title="Toggle right visualization panel">
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2.5" y="3" width="15" height="14" rx="2.5"/>
+              <line x1="12.5" y1="3" x2="12.5" y2="17"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="quick-popover" id="quickPopover" hidden>
+          <button class="pop-item" id="popGeneral" data-i18n="setTabGeneral">General &amp; Language</button>
+          <button class="pop-item" id="popSettings" data-i18n="setTabModel">Model Endpoint</button>
+          <button class="pop-item" id="popSpecs" data-i18n="setTabSpecs">Domain Specs</button>
+        </div>
+      </header>
+
+      <main class="canvas">
+        <!-- ==================== TAB 1: DETERMINISTIC ==================== -->
+        <section id="tab-deterministic" class="tab-panel">
+          <div class="pane-layout" id="detLayout">
+            <div class="primary-pane">
+              <div class="card">
+                <div class="sys-pills" id="sysPills">
+                  <button class="sys-pill active" data-sys="NaCl-H2O">NaCl–H<sub>2</sub>O</button>
+                  <button class="sys-pill" data-sys="KCl-H2O">KCl–H<sub>2</sub>O</button>
+                  <button class="sys-pill" data-sys="LiCl-H2O">LiCl–H<sub>2</sub>O</button>
+                  <button class="sys-pill" data-sys="CaCl2-H2O">CaCl<sub>2</sub>–H<sub>2</sub>O</button>
+                </div>
+
+                <div class="control-stack">
+                  <div class="ctrl-row">
+                    <div class="ctrl-head">
+                      <span class="ctrl-label" data-i18n="lblTemp">Temperature</span>
+                      <div class="seg-group" id="tUnitSeg">
+                        <button class="seg-btn active" data-val="K">K</button>
+                        <button class="seg-btn" data-val="C">°C</button>
+                        <button class="seg-btn" data-val="F">°F</button>
+                      </div>
+                    </div>
+                    <div class="ctrl-inputs">
+                      <input id="detT" class="num-input" type="number" step="any" value="298.15" />
+                      <input id="detTSlider" class="range-slider" type="range" min="250" max="373.15" step="0.5" value="298.15" />
+                    </div>
+                  </div>
+
+                  <div class="ctrl-row">
+                    <div class="ctrl-head">
+                      <span class="ctrl-label" data-i18n="lblConc">Concentration</span>
+                      <div class="seg-group" id="cUnitSeg">
+                        <button class="seg-btn active" data-val="mol/L">mol/L</button>
+                        <button class="seg-btn" data-val="mmol/L">mmol/L</button>
+                        <button class="seg-btn" data-val="g/L">g/L</button>
+                        <button class="seg-btn" data-val="wt_percent" title="Density-dependent (refused)">wt%</button>
+                      </div>
+                    </div>
+                    <div class="ctrl-inputs">
+                      <input id="detC" class="num-input" type="number" step="any" value="1.0" />
+                      <input id="detCSlider" class="range-slider" type="range" min="0.001" max="7.5" step="0.05" value="1.0" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="action-row">
+                  <button class="primary-btn" id="runDetBtn" data-i18n="btnEvaluate">Evaluate</button>
+                  <button class="secondary-btn" id="copyDetJsonBtn" data-i18n="btnCopyJson">Audit JSON</button>
+                  <div class="det-examples-wrap">
+                    <button class="secondary-btn" id="detExamplesBtn" type="button"><span data-i18n="btnExamples">Examples</span> ▾</button>
+                    <div class="det-examples-pop" id="detPresets" hidden></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card result-card" id="detResultPanel"></div>
+            </div>
+
+            <!-- Collapsible Right Visualization Drawer -->
+            <div class="drawer-pane" id="detChartDrawer">
+              <div class="drawer-inner">
+                <div class="card chart-card">
+                  <div class="card-head">
+                    <h2 id="detChartTitle">NaCl–H<sub>2</sub>O · Phase Space</h2>
+                    <div class="chart-controls">
+                      <div class="seg-group" id="chartModeSeg">
+                        <button class="seg-btn active" data-mode="phase" data-i18n="modePhase">Phase</button>
+                        <button class="seg-btn" data-mode="isotherm" data-i18n="modeIso">D(c)</button>
+                        <button class="seg-btn" data-mode="temp" data-i18n="modeTemp">D(T)</button>
+                      </div>
+                      <button class="secondary-btn sm-btn" id="exportChartCsvBtn" title="Download CSV">CSV ↓</button>
+                      <button class="secondary-btn sm-btn" id="exportChartSvgBtn" title="Download SVG">SVG ↓</button>
+                    </div>
+                  </div>
+
+                  <div class="chart-stage" id="detPhaseChart"></div>
+                  <div class="chart-legend" id="detChartLegend"></div>
+                  <div class="sys-metrics" id="detSysMetrics"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 2: CLAUDE-STYLE SLM CHAT ==================== -->
+        <section id="tab-slm" class="tab-panel active">
+          <div class="pane-layout chat-layout" id="slmLayout">
+            <div class="chat-column">
+              <!-- Pure Clean Landing Greeting (No Redundant Pills) -->
+              <div class="chat-empty" id="chatEmpty">
+                <h1 class="chat-greeting" id="chatGreeting"></h1>
+              </div>
+
+              <!-- Scrollable Multi-Turn Conversation Feed -->
+              <div class="chat-feed" id="chatFeed" hidden></div>
+
+              <!-- Anchored Minimalist Composer (Screenshot-1 Inspired) -->
+              <div class="composer-wrap" id="composerWrap">
+                <div class="plus-popover" id="plusPopover" hidden>
+                  <div class="plus-section">
+                    <div class="examples-title" data-i18n="lblOutputMode">Output Mode (Repaired R2)</div>
+                    <div class="seg-group full-seg compact-seg" id="payloadModeSeg">
+                      <button class="seg-btn active" data-val="host_direct" data-i18n="modeHostDirect">Host-Direct</button>
+                      <button class="seg-btn" data-val="llm_transcribe" data-i18n="modeLlmTranscribe">LLM + Audit</button>
+                    </div>
+                  </div>
+                  <div class="pop-divider"></div>
+                  <div class="plus-section">
+                    <div class="examples-title" data-i18n="examplesTitle">Try an example</div>
+                    <div class="examples-list" id="replayChips"></div>
+                  </div>
+                  <div class="pop-divider"></div>
+                  <button class="pop-item" id="plusEndpointBtn" data-i18n="btnConfigureModel">Configure Model Endpoint…</button>
+                </div>
+
+                <div class="composer-box">
+                  <textarea id="slmInput" rows="1" placeholder="Ask about NaCl, KCl, LiCl, or CaCl₂ diffusion…"></textarea>
+                  <div class="composer-foot">
+                    <button class="plus-circle" id="plusMenuBtn" title="Tools &amp; examples">
+                      <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                        <line x1="10" y1="4.5" x2="10" y2="15.5"/>
+                        <line x1="4.5" y1="10" x2="15.5" y2="10"/>
+                      </svg>
+                    </button>
+
+                    <div class="composer-right-tools">
+                      <button class="model-pill-btn" id="modelStatusPill" title="Click to configure optional SLM/LLM endpoint">
+                        <span class="sb-dot" id="llmDot"></span>
+                        <span id="llmStatusText">Offline · R2</span>
+                      </button>
+                      <button class="send-circle" id="runSlmBtn" title="Send">
+                        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <line x1="10" y1="15" x2="10" y2="5"/>
+                          <polyline points="5.5 9.5 10 5 14.5 9.5"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Collapsible Right Synchronized Phase-Space Drawer for Chat -->
+            <div class="drawer-pane" id="slmChartDrawer">
+              <div class="drawer-inner">
+                <div class="card chart-card">
+                  <div class="card-head">
+                    <h2 id="slmChartTitle">Phase Space</h2>
+                    <button class="secondary-btn sm-btn" id="copySlmJsonBtn" data-i18n="btnCopyJson">Audit JSON</button>
+                  </div>
+                  <div class="chart-stage" id="slmPhaseChart"></div>
+                  <div class="chart-legend">
+                    <span class="leg-item"><i class="leg-dot exp"></i><span data-i18n="legExp">Curated DB</span></span>
+                    <span class="leg-item"><i class="leg-line sat"></i><span>c<sub>sat</sub>(T)</span></span>
+                    <span class="leg-item"><i class="leg-box dom"></i><span data-i18n="legDom">Domain</span></span>
+                    <span class="leg-item"><i class="leg-dot query"></i><span data-i18n="legQuery">Parsed</span></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 3: BATCH ENGINEERING ==================== -->
+        <section id="tab-batch" class="tab-panel">
+          <div class="batch-center">
+            <div class="card">
+              <div class="batch-toolbar">
+                <div class="batch-actions">
+                  <button class="primary-btn" id="loadFoBtn" data-i18n="btnLoadFo">FO-57 Benchmark</button>
+                  <button class="secondary-btn" id="loadMixedBtn" data-i18n="btnLoadMixed">Mixed-10 Suite</button>
+                  <label class="secondary-btn file-btn">
+                    <input type="file" id="csvFileInput" accept=".csv" hidden />
+                    <span data-i18n="btnUploadCsv">Upload CSV</span>
+                  </label>
+                </div>
+                <div class="batch-actions">
+                  <button class="secondary-btn" id="exportCsvBtn" disabled>CSV ↓</button>
+                  <button class="secondary-btn" id="exportJsonBtn" disabled>JSON ↓</button>
+                </div>
+              </div>
+
+              <div class="filter-bar" id="batchFilterBar" hidden></div>
+              <div class="dist-bar" id="batchDistBar" hidden></div>
+
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th data-i18n="colSystem">System</th>
+                      <th>T (K)</th>
+                      <th>c (mol/L)</th>
+                      <th data-i18n="colRoute">Route</th>
+                      <th>D (×10<sup>−9</sup> m<sup>2</sup> s<sup>−1</sup>)</th>
+                      <th data-i18n="colSource">Provenance</th>
+                    </tr>
+                  </thead>
+                  <tbody id="batchTbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="chart-tooltip" id="chartTooltip" hidden></div>
+
+  <!-- ==================== UNIFIED TABBED SETTINGS MODAL ==================== -->
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal-card modal-settings">
+      <div class="modal-head">
+        <h3 data-i18n="settingsShort">Settings</h3>
+        <button class="close-btn" data-close="settingsModal">×</button>
+      </div>
+
+      <div class="settings-tabs" id="settingsTabs">
+        <button class="set-tab active" data-stab="general" data-i18n="setTabGeneral">General</button>
+        <button class="set-tab" data-stab="model" data-i18n="setTabModel">Model Endpoint</button>
+        <button class="set-tab" data-stab="specs" data-i18n="setTabSpecs">Domain Specs</button>
+      </div>
+
+      <!-- Tab A: General (Appearance & Language) -->
+      <div class="set-pane active" id="setPane-general">
+        <div class="set-row">
+          <div>
+            <div class="set-row-title" data-i18n="lblTheme">Appearance</div>
+            <div class="set-row-sub" data-i18n="lblThemeSub">Pure white, pure black, or follow system</div>
+          </div>
+          <select id="themeSelect" class="select-input">
+            <option value="light" data-i18n="optLight">Pure White</option>
+            <option value="dark" data-i18n="optDark">Pure Black</option>
+            <option value="system" data-i18n="optSystem">Follow System</option>
+          </select>
+        </div>
+        <div class="set-row">
+          <div>
+            <div class="set-row-title" data-i18n="lblLanguage">Language</div>
+            <div class="set-row-sub" data-i18n="lblLanguageSub">Interface display language</div>
+          </div>
+          <select id="langSelect" class="select-input">
+            <option value="en">English</option>
+            <option value="zh">简体中文</option>
+          </select>
+        </div>
+        <div class="set-row">
+          <div>
+            <div class="set-row-title" data-i18n="lblOfflineMode">Execution Engine</div>
+            <div class="set-row-sub" data-i18n="lblOfflineSub">Deterministic query &amp; batch routing run 100% offline on local CPU.</div>
+          </div>
+          <span class="subtle-pill" id="engineStatusBadge">v1.1.0 · Offline Ready</span>
+        </div>
+      </div>
+
+      <!-- Tab B: Model Endpoint -->
+      <div class="set-pane" id="setPane-model">
+        <div class="field-block">
+          <label class="field-label" for="cfgProvider" data-i18n="lblProvider">Provider</label>
+          <select id="cfgProvider" class="select-input full-width">
+            <optgroup label="Local Models (No API Key)">
+              <option value="lmstudio">LM Studio (Local)</option>
+              <option value="ollama">Ollama (Local)</option>
+            </optgroup>
+            <optgroup label="China Commercial APIs">
+              <option value="deepseek">DeepSeek</option>
+              <option value="kimi">Kimi (Moonshot)</option>
+              <option value="qwen">Qwen / 通义千问 (DashScope)</option>
+              <option value="zhipu">Zhipu GLM / 智谱</option>
+              <option value="siliconflow">SiliconFlow / 硅基流动</option>
+            </optgroup>
+            <optgroup label="Global Commercial APIs">
+              <option value="openai">OpenAI</option>
+              <option value="anthropic">Anthropic Claude (Official)</option>
+              <option value="gemini">Google Gemini</option>
+              <option value="openrouter">OpenRouter</option>
+              <option value="xai">xAI Grok</option>
+            </optgroup>
+            <optgroup label="Custom">
+              <option value="custom">Custom OpenAI-Compatible Endpoint</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="field-block" id="cfgApiKeyBlock">
+          <label class="field-label" for="cfgApiKey"><span data-i18n="lblApiKey">API Key</span> <span class="field-hint" id="cfgKeyHint">(local only)</span></label>
+          <input id="cfgApiKey" class="text-input mono" type="password" placeholder="Paste your API key here" autocomplete="off" />
+          <label class="check-row" id="cfgRememberRow">
+            <input type="checkbox" id="cfgRememberKey" />
+            <span data-i18n="lblRememberKey">Remember API key on this device (saved locally)</span>
+          </label>
+        </div>
+
+        <div class="field-block">
+          <label class="field-label" for="cfgModelSelect" data-i18n="lblModel">Model</label>
+          <div class="model-pick-row">
+            <select id="cfgModelSelect" class="select-input model-select-grow"></select>
+            <button class="secondary-btn" id="fetchModelsBtn" type="button" data-i18n="btnFetchModels">Fetch Models</button>
+          </div>
+          <input id="cfgModel" class="text-input mono" type="text" placeholder="Enter custom model ID" style="margin-top:6px" hidden />
+        </div>
+
+        <details class="adv-details" id="cfgAdvanced">
+          <summary data-i18n="lblAdvanced">Advanced: Base URL &amp; Extra Body</summary>
+          <div class="adv-body">
+            <div class="field-block">
+              <label class="field-label" for="cfgBaseUrl">Base URL</label>
+              <input id="cfgBaseUrl" class="text-input mono" type="text" placeholder="http://127.0.0.1:1234/v1" />
+            </div>
+            <div class="field-block" style="margin-bottom:0">
+              <label class="field-label" for="cfgExtraBody">Extra Body JSON (optional)</label>
+              <input id="cfgExtraBody" class="text-input mono" type="text" placeholder='{"thinking":{"type":"disabled"}}' />
+            </div>
+          </div>
+        </details>
+
+        <div class="probe-result" id="probeResult" hidden></div>
+
+        <div class="modal-foot">
+          <button class="secondary-btn" data-close="settingsModal" data-i18n="btnClose">Close</button>
+          <button class="primary-btn" id="saveCfgBtn" data-i18n="btnSaveProbe">Save &amp; Connect</button>
+        </div>
+      </div>
+
+      <!-- Tab C: Domain Specs -->
+      <div class="set-pane" id="setPane-specs">
+        <div id="specsBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CONFIRM ==================== -->
+  <div class="modal-backdrop" id="confirmModal" hidden>
+    <div class="modal-card modal-xs" role="alertdialog" aria-labelledby="confirmTitle">
+      <div class="modal-head"><h3 id="confirmTitle"></h3></div>
+      <p class="confirm-text" id="confirmText"></p>
+      <div class="modal-foot">
+        <button class="secondary-btn" id="confirmCancel"></button>
+        <button class="primary-btn danger-btn" id="confirmOk"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
